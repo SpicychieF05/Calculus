@@ -19,6 +19,47 @@ const layout: LayoutRow[] = [
 const CalculatorKeypad: React.FC<Props> = ({onPress}) => {
   const theme = useTheme();
 
+  // Accessibility labels for better screen reader support
+  const getAccessibilityLabel = (label: string): string => {
+    const labels: Record<string, string> = {
+      'MC': 'Memory Clear',
+      'MR': 'Memory Recall',
+      'M+': 'Memory Add',
+      'M-': 'Memory Subtract',
+      'AC': 'Clear All',
+      'C': 'Clear Entry',
+      '=': 'Equals',
+      '±': 'Toggle Sign',
+      '%': 'Percentage',
+      '÷': 'Divide',
+      '×': 'Multiply',
+      '−': 'Subtract',
+      '+': 'Add',
+      '.': 'Decimal Point',
+    };
+    return labels[label] || `Number ${label}`;
+  };
+
+  const getAccessibilityHint = (label: string): string => {
+    const hints: Record<string, string> = {
+      'MC': 'Clears the value stored in memory',
+      'MR': 'Recalls the value stored in memory',
+      'M+': 'Adds current value to memory',
+      'M-': 'Subtracts current value from memory',
+      'AC': 'Clears all input and resets calculator',
+      'C': 'Clears the last digit entered',
+      '=': 'Calculates and displays the result',
+      '±': 'Changes the sign of the current number',
+      '%': 'Converts current number to percentage',
+      '÷': 'Divides by the next number',
+      '×': 'Multiplies by the next number',
+      '−': 'Subtracts the next number',
+      '+': 'Adds the next number',
+      '.': 'Inserts a decimal point',
+    };
+    return hints[label] || `Enters ${label}`;
+  };
+
   return (
     <View style={styles.wrapper}>
       {layout.map((row, rowIndex) => (
@@ -49,6 +90,10 @@ const CalculatorKeypad: React.FC<Props> = ({onPress}) => {
                 style={buttonStyle}
                 textColor={textColor}
                 labelStyle={styles.label}
+                accessibilityLabel={getAccessibilityLabel(label)}
+                accessibilityHint={getAccessibilityHint(label)}
+                accessibilityRole="button"
+                accessible={true}
               >
                 {label}
               </Button>
